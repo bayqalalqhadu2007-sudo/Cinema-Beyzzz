@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyzzz Cinema - Katalog Film Legal & Gratis</title>
+    <!-- Tailwind CSS untuk Styling yang Cepat dan Estetik -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-gray-800 border-b border-gray-700 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-wider text-red-500 flex items-center gap-2">
+                <i class="fas fa-ticket-alt"></i> Beyzzz<span class="text-white">Cinema</span>
+            </a>
+            <p class="text-xs text-gray-400 hidden sm:block">95% Legal & Resmi</p>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="bg-radial from-gray-800 to-gray-900 py-12 text-center px-4">
+        <h1 class="text-3xl md:text-5xl font-extrabold mb-4">Nonton Film Bagus, <span class="text-red-500">Gak Harus Bajakan.</span></h1>
+        <p class="text-gray-400 max-w-xl mx-auto text-sm md:text-base">
+            Kumpulan film berkualitas yang tersedia secara gratis dan legal di platform resmi (LK21, VIDIO, KICKOFFTV, IDLIX). Kami mengurasi, Anda tinggal menonton!
+        </p>
+    </header>
+
+    <!-- FILTER & KATALOG CONTAINER -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Filter Platform -->
+        <div class="flex flex-wrap gap-2 mb-8 justify-center" id="filter-buttons">
+            <button onclick="filterPlatform('all')" class="filter-btn active bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-semibold transition cursor-pointer">
+                Semua Platform
+            </button>
+            <button onclick="filterPlatform('LK21 FILM')" class="filter-btn bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-2 rounded-full text-sm font-semibold transition cursor-pointer">
+                <i class=""></i> LK21 FILM
+            </button> 
+            <button onclick="filterPlatform('Vidio')" class="filter-btn bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-2 rounded-full text-sm font-semibold transition cursor-pointer">
+                Vidio (Free)
+            </button>
+            <button onclick="filterPlatform('IDLIX')" class="filter-btn bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-2 rounded-full text-sm font-semibold transition cursor-pointer">
+                IDLIX
+            </button>
+            <button onclick="filterPlatform('KICKOFFTV.ID')" class="filter-btn bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-2 rounded-full text-sm font-semibold transition cursor-pointer">
+                KICKOFFTV
+        </div>
+
+        <!-- Grid Katalog Film -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6" id="movie-grid">
+            <!-- Data film akan di-render di sini oleh JavaScript -->
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 border-t border-gray-800 text-center py-6 mt-12 text-sm text-gray-500">
+        <p>&copy; 2026 SinemaGratis. Dibuat dengan kesadaran hukum hak cipta.</p>
+        <p class="text-xs mt-1 text-gray-600">Kami tidak menyimpan file film. Kami hanya menautkan ke platform distribusi resmi.</p>
+    </footer>
+
+    <!-- JAVASCRIPT: DATA & LOGIKA FILTER -->
+    <script>
+        // Data Dummy Film (Bisa Anda tambah atau ganti di kemudian hari)
+        const movies = [
+            {
+                title: "Mortal Kombat II (2026) Sub Indo di Lk21",
+                platform: "LK21 FILM",
+                genre: "ALL GENRE",
+                poster: "FOTO MORTAL KOMBAT II.avif", // Ganti dengan URL poster asli jika ada
+                watchUrl: "https://tv11.lk21official.cc/" // Link resmi filmnya
+            },
+            {
+                title: "Gundala (Behind The Scenes / Free Clip)",
+                platform: "Vidio",
+                genre: "ALL GENRE",
+                poster: "LOGO VIDEO.webp", 
+                watchUrl: "https://www.vidio.com/"
+            },
+            {
+                title: "Live Bola Piala Dunia, Pastinya Pacak Nian ",
+                platform: "KICKOFFTV.ID",
+                genre: "SPORT",
+                poster: "FOTO LOGO KICKOFFTV.ID.png",
+                watchUrl: "https://kickofftv.id/competition/fifa-world-cup/"
+            },
+            {
+                title: "Mau Nonton Film Barat aja, Nggak Mau indo",
+                platform: "IDLIX",
+                genre: "ALL GENRE",
+                poster: "FOTO LOGO IDLIX.png",
+                watchUrl: "https://z2.idlixku.com/"
+            }
+        ];
+
+        // Fungsi untuk menampilkan film ke dalam HTML
+        function displayMovies(filteredMovies) {
+            const movieGrid = document.getElementById('movie-grid');
+            movieGrid.innerHTML = ''; // Kosongkan grid terlebih dahulu
+
+            if(filteredMovies.length === 0) {
+                movieGrid.innerHTML = `<p class="col-span-full text-center text-gray-500 py-8">Belum ada film untuk platform ini.</p>`;
+                return;
+            }
+
+            filteredMovies.forEach(movie => {
+                const card = document.createElement('div');
+                card.className = "bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col hover:scale-105 transition duration-300";
+                
+                card.innerHTML = `
+                    <div class="relative aspect-[3/4] bg-gray-700">
+                        <img src="${movie.poster}" alt="${movie.title}" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-black/70 text-xs px-2 py-1 rounded-md font-semibold text-yellow-400">
+                            ${movie.platform}
+                        </span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow justify-between">
+                        <div>
+                            <span class="text-xs text-red-400 font-medium tracking-wide uppercase">${movie.genre}</span>
+                            <h3 class="font-bold text-base mt-1 line-clamp-2 text-white">${movie.title}</h3>
+                        </div>
+                        <a href="${movie.watchUrl}" target="_blank" class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white text-center py-2 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2">
+                            <i class="fas fa-play text-xs"></i> Tonton Legal
+                        </a>
+                    </div>
+                `;
+                movieGrid.appendChild(card);
+            });
+        }
+
+        // Fungsi Filter Berdasarkan Platform
+        function filterPlatform(platform) {
+            // Ubah gaya tombol aktif
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-red-600', 'text-white');
+                btn.classList.add('bg-gray-800', 'text-gray-300');
+            });
+
+            // Set tombol yang diklik menjadi aktif
+            event.currentTarget.classList.remove('bg-gray-800', 'text-gray-300');
+            event.currentTarget.classList.add('bg-red-600', 'text-white');
+
+            // Filter data
+            if (platform === 'all') {
+                displayMovies(movies);
+            } else {
+                const filtered = movies.filter(m => m.platform === platform);
+                displayMovies(filtered);
+            }
+        }
+
+        // Jalankan fungsi pertama kali saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            displayMovies(movies);
+        });
+    </script>
+</body>
+</html>
